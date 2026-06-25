@@ -1,0 +1,19 @@
+{
+  "name": "activity-exam",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.0.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "api:dev": "pnpm --filter api dev",
+    "web:dev": "pnpm --filter web dev",
+    "api:migrate": "pnpm --filter api prisma:migrate",
+    "api:generate": "pnpm --filter api prisma:generate",
+    "api:build": "pnpm --filter api build",
+    "web:build": "pnpm --filter web build"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}

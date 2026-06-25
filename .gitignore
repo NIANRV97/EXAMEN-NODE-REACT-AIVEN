@@ -1,0 +1,56 @@
+# Dependencies
+/node_modules/
+/apps/api/node_modules/
+/apps/web/node_modules/
+.pnpm-store/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+apps/**/.env
+apps/**/.env.*
+!apps/**/.env.example
+
+# Build outputs
+dist/
+**/dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Vite / frontend cache
+**/.vite/
+.vite/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime and tool cache
+.cache/
+.turbo/
+.eslintcache
+
+# Aiven certificates and local cert material
+apps/api/certs/*
+!apps/api/certs/.gitkeep
+*.pem
+*.key
+*.crt
+*.p12
+
+# OS / editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# NTFS metadata from Windows / WSL
+*:Zone.Identifier

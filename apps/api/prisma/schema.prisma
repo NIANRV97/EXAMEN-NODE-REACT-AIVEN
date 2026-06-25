@@ -1,0 +1,58 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "debian-openssl-1.1.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum ActivityStatus {
+  Initiated
+  inProcess
+  finished
+}
+
+enum SagaStepStatus {
+  STARTED
+  COMPLETED
+  COMPENSATED
+  FAILED
+}
+
+model User {
+  id         Int        @id @default(autoincrement())
+  email      String     @unique
+  name       String?
+  activities Activity[]
+  createdAt  DateTime   @default(now())
+
+  @@map("users")
+}
+
+model Activity {
+  id        Int              @id @default(autoincrement())
+  userId    Int
+  activity  String           @db.VarChar(255)
+  status    ActivityStatus   @default(Initiated)
+  date      DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+  sagaLogs  ActivitySagaLog[]
+
+  @@index([userId])
+  @@map("activities")
+}
+
+model ActivitySagaLog {
+  id         Int            @id @default(autoincrement())
+  activityId Int?
+  step       String         @db.VarChar(100)
+  status     SagaStepStatus
+  message    String?        @db.VarChar(255)
+  createdAt  DateTime       @default(now())
+  activity   Activity?      @relation(fields: [activityId], references: [id], onDelete: SetNull)
+
+  @@index([activityId])
+  @@map("activity_saga_logs")
+}
